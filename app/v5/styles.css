@@ -637,6 +637,45 @@
   .v5 .tile:nth-child(even) {
     translate: 0 -60px;
   }
+
+  /* The home hero fits the first screen: headline, lede, actions and the
+     tiles all visible below the header on a laptop. Type and tiles scale
+     with the screen's height as well as its width (svh), so a short screen
+     gets a smaller headline rather than a hero that runs off the fold. */
+  .v5 .hero:not(.hero--page) {
+    min-height: max(560px, min(calc(100svh - 84px), 980px));
+    padding-block: clamp(20px, 3.5svh, 56px);
+  }
+  .v5 .hero:not(.hero--page) .h-hero {
+    font-size: clamp(42px, min(5.4vw, 8svh), 104px);
+  }
+  .v5 .hero:not(.hero--page) .hero__title {
+    max-width: 14ch;
+  }
+  .v5 .hero:not(.hero--page) .hero__say {
+    gap: clamp(14px, 2.6svh, 28px);
+  }
+  .v5 .hero:not(.hero--page) .lede {
+    max-width: 40ch;
+    font-size: clamp(17px, min(1.45vw, 2.5svh), 24px);
+  }
+  .v5 .hero:not(.hero--page) .body {
+    font-size: clamp(15px, min(1.1vw, 2svh), 19px);
+  }
+  .v5 .hero:not(.hero--page) .btn {
+    height: clamp(50px, 7svh, 62px);
+  }
+  .v5 .hero:not(.hero--page) .hero__stage {
+    padding-top: 40px;
+    /* The field ends on whole triangles; it may bleed under the header. */
+    clip-path: none;
+  }
+  .v5 .hero:not(.hero--page) .hero__tilebox {
+    width: min(100%, 480px, calc((100svh - 84px) * 0.62));
+  }
+  .v5 .hero:not(.hero--page) .tile:nth-child(even) {
+    translate: 0 -40px;
+  }
 }
 
 /* ---- 02 The figures, on black (§13) ------------------------------------------------ */
@@ -866,6 +905,100 @@
   }
 }
 
+/* ---- The diagram's entrance, once, as it scrolls into view ------------------ */
+/* The card settles; the nodes slide in from their sides one by one; the
+   wires draw into the card; the parts appear; then pulses flow along the
+   wires for as long as it is on the page. Nothing bounces. */
+.v5 .wire__pulse {
+  stroke: var(--lilac) !important;
+  stroke-width: 3.5 !important;
+  stroke-dasharray: 0.16 1.2;
+  stroke-dashoffset: 0.16;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(182, 137, 248, 0.9));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v5.v5-motion .diagram .core {
+    opacity: 0;
+    scale: 0.94;
+    transition:
+      opacity 0.7s ease-out,
+      scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .v5.v5-motion .diagram .core__chip {
+    opacity: 0;
+    translate: 0 8px;
+    transition:
+      opacity 0.45s ease-out,
+      translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(1.35s + var(--i, 0) * 110ms);
+  }
+  .v5.v5-motion .diagram .node {
+    opacity: 0;
+    transition:
+      opacity 0.6s ease-out,
+      translate 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(0.25s + var(--i, 0) * 140ms);
+  }
+  .v5.v5-motion .diagram__side--left .node {
+    translate: -56px 0;
+  }
+  .v5.v5-motion .diagram__side--right .node {
+    translate: 56px 0;
+  }
+  .v5.v5-motion .diagram__side--right .node {
+    transition-delay: calc(0.4s + var(--i, 0) * 140ms);
+  }
+  .v5.v5-motion .diagram__head {
+    opacity: 0;
+    transition: opacity 0.6s ease-out 0.15s;
+  }
+  .v5.v5-motion .diagram .wire {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.9s cubic-bezier(0.45, 0, 0.2, 1);
+    transition-delay: calc(0.7s + var(--i, 0) * 140ms);
+  }
+  .v5.v5-motion .diagram .wire__head {
+    opacity: 0;
+    transition: opacity 0.4s ease-out 1.5s;
+  }
+
+  .v5.v5-motion .diagram.is-in :is(.core, .core__chip, .node, .diagram__head, .wire__head) {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+  .v5.v5-motion .diagram.is-in .wire {
+    stroke-dashoffset: 0;
+  }
+  /* Into the card from the systems; out of it to the work. */
+  .v5 .diagram.is-in .wire__pulse {
+    animation: wire-flow 2.8s cubic-bezier(0.45, 0, 0.2, 1) infinite backwards;
+    animation-delay: calc(2s + var(--i, 0) * 0.55s);
+  }
+  .v5 .diagram.is-in .wires--right .wire__pulse {
+    animation-direction: reverse;
+    animation-delay: calc(2.9s + var(--i, 0) * 0.55s);
+  }
+}
+@keyframes wire-flow {
+  0% {
+    stroke-dashoffset: 0.16;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
 /* ---- 04 Built inside operations, on white ------------------------------------------ */
 .v5 .ruled {
   border-top: 1px solid var(--rule);
@@ -914,85 +1047,233 @@
   color: var(--lilac);
 }
 
-/* ---- 05 The founders, on white (§13, §9) ------------------------------------------- */
+/* ---- 05 The team, on white ---(§13, §9) ------------------------------------------- */
 .v5 .team .split {
   margin-bottom: clamp(40px, 5vw, 72px);
 }
-.v5 .founders {
+/* ---- The team: cards in a row that scrolls ---------------------------------- */
+.v5 .carousel {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  border-top: 1px solid var(--rule-strong);
+  gap: 28px;
 }
-.v5 .founder {
+/* The row bleeds off the right edge of the screen; its start stays in line
+   with the text above. */
+.v5 .carousel__track {
+  margin-right: calc(-1 * var(--bleed));
+  padding-right: var(--bleed);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 0;
+  scrollbar-width: none;
+  cursor: grab;
+  outline-offset: 6px;
+}
+.v5 .carousel__track::-webkit-scrollbar {
+  display: none;
+}
+.v5 .carousel__track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.v5 .carousel__track.is-dragging .member__card {
+  pointer-events: none;
+}
+.v5 .members {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  padding-block: 8px 14px; /* room for the lift and shadow on hover */
+}
+.v5 .member {
+  flex: none;
+  width: clamp(260px, 24vw, 330px);
+  scroll-snap-align: start;
+}
+.v5 .carousel__bar {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.v5 .carousel__progress {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(11, 8, 20, 0.12);
+  overflow: hidden;
+}
+.v5 .carousel__thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  background: var(--violet);
+  transition: left 0.15s linear;
+}
+.v5 .carousel__btns {
+  display: flex;
+  gap: 10px;
+}
+.v5 .carousel__btn {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(11, 8, 20, 0.25);
+  background: #fff;
+  color: var(--black);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease;
+}
+.v5 .carousel__btn svg {
+  width: 20px;
+  height: 20px;
+}
+.v5 .carousel__btn:hover:not(:disabled) {
+  background: var(--black);
+  border-color: var(--black);
+  color: #fff;
+}
+.v5 .carousel__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* A card: a soft tile, the portrait, then the words. On hover it turns
+   violet-black, lifts, and the portrait eases closer and comes into colour. */
+.v5 .member__card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 28px;
+  background: #f4f3f7;
+  transition:
+    background-color 0.5s ease,
+    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s ease;
+}
+.v5 .member__media {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 640 / 600;
+  border-radius: 20px;
+  background: var(--grey-tile);
+}
+.v5 .member__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.v5 .member__img--colour {
+  opacity: 0;
+  transition:
+    opacity 0.7s ease,
+    transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.v5 .member__tag {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--violet);
+  font: 700 11px / 1.4 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px -6px rgba(11, 8, 20, 0.3);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+.v5 .member__body {
   display: grid;
   align-content: start;
   gap: 10px;
-  padding: 32px clamp(16px, 2vw, 28px) 32px;
-  border-left: 1px solid var(--rule);
+  padding: 20px 14px 18px;
 }
-.v5 .founder:first-child {
-  border-left: 0;
-  padding-left: 0;
+.v5 .member__name {
+  font: 600 clamp(19px, 1.5vw, 22px) / 1.25 var(--sans);
+  letter-spacing: -0.015em;
+  color: var(--black);
+  text-wrap: balance;
+  transition: color 0.5s ease;
 }
-.v5 .founder__img {
-  width: 100%;
-  max-width: 260px;
-  height: auto;
-  aspect-ratio: 320 / 300;
-  object-fit: cover;
-  border-radius: var(--r-img);
-  background: var(--grey-tile);
-  margin-bottom: 14px;
-}
-.v5 .founder__role {
+.v5 .member__role {
   font: 700 12px / 1.5 var(--sans);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--violet);
+  transition: color 0.5s ease;
 }
-.v5 .founder__name {
-  font: 600 clamp(20px, 1.7vw, 26px) / 1.25 var(--sans);
-  letter-spacing: -0.015em;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--rule);
-}
-.v5 .founder__bio {
-  padding-top: 4px;
-  font-size: 16px;
+.v5 .member__bio {
+  font-size: 15.5px;
   line-height: 1.55;
   color: var(--ink-2);
   text-wrap: pretty;
+  transition: color 0.5s ease;
 }
-@media (max-width: 1199px) {
-  .v5 .founders {
-    grid-template-columns: repeat(2, 1fr);
+@media (hover: hover) {
+  .v5 .member__card:hover {
+    background: var(--black);
+    translate: 0 -6px;
+    box-shadow: 0 30px 60px -30px rgba(11, 8, 20, 0.55);
   }
-  .v5 .founder:nth-child(odd) {
-    border-left: 0;
-    padding-left: 0;
+  .v5 .member__card:hover .member__img {
+    transform: scale(1.06);
   }
-  .v5 .founder:nth-child(n + 3) {
-    border-top: 1px solid var(--rule);
+  .v5 .member__card:hover .member__img--colour {
+    opacity: 1;
+  }
+  .v5 .member__card:hover .member__tag {
+    background: var(--violet);
+    color: #fff;
+  }
+  .v5 .member__card:hover .member__name {
+    color: #fff;
+  }
+  .v5 .member__card:hover .member__role {
+    color: var(--lilac);
+  }
+  .v5 .member__card:hover .member__bio {
+    color: rgba(255, 255, 255, 0.76);
   }
 }
-@media (max-width: 600px) {
-  .v5 .founders {
-    grid-template-columns: 1fr;
+/* As it scrolls in: each portrait revealed up through its mask, settling
+   from a slight zoom, one after another (and again on the way back up). */
+@media (prefers-reduced-motion: no-preference) {
+  .v5.v5-motion .member.rv .member__media {
+    clip-path: inset(100% 0 0 0 round 20px);
+    transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+    transition-delay: calc(var(--i, 0) * 120ms);
   }
-  .v5 .founder {
-    border-left: 0;
-    padding-inline: 0;
+  .v5.v5-motion .member.rv .member__img {
+    scale: 1.18;
+    transition:
+      scale 1.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.7s ease;
+    transition-delay: calc(var(--i, 0) * 120ms), 0s, 0s;
   }
-  .v5 .founder + .founder {
-    border-top: 1px solid var(--rule);
+  .v5.v5-motion .member.rv.is-in .member__media {
+    clip-path: inset(0 0 0 0 round 20px);
+  }
+  .v5.v5-motion .member.rv.is-in .member__img {
+    scale: 1;
   }
 }
 .v5 .logos {
   display: grid;
   gap: 22px;
-  margin-top: clamp(40px, 5vw, 64px);
-  padding-top: 24px;
-  border-top: 1px solid var(--rule);
+  margin-top: clamp(48px, 6vw, 80px);
 }
 .v5 .logos__head {
   color: var(--muted);

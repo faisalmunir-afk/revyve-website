@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * V5 Team. White hero; the four founders with their treated portraits and
+ * V5 Team. White hero; the team of five as cards in a scrolling row, with
  * the team's background logos; the hiring line in a dark block with its
  * link; read next.
  *
@@ -35,7 +35,7 @@ export default function V5Team() {
 
       <section className="section team" aria-label={heading}>
         <div className="wrap">
-          <Founders headingLevel={2} />
+          <Founders full headingLevel={2} />
           <div className="block-dark hire rv">
             <FacetMark className="block-dark__mark" />
             <p className="statement">{hiring}</p>

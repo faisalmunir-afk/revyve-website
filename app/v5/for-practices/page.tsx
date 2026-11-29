@@ -7,7 +7,7 @@ import Faq from "../../v4/components/Faq";
 import Arrow from "../../v4/components/Arrow";
 import Page from "../components/Page";
 import PageHero from "../components/PageHero";
-import { Panel, PanelList } from "../components/Glass";
+import { Panel } from "../components/Glass";
 import { FacetMark } from "../components/Facets";
 import { PenUnderline } from "../components/Pen";
 import { Ital } from "../components/Type";
@@ -27,7 +27,8 @@ const STEPS = [
 ];
 
 /**
- * V5 For practices. White hero with the aged-claim rule as a glass panel;
+ * V5 For practices. White hero with the aged-claim rule as a glass panel
+ * that plays it out (a claim ages past the line, then is worked);
  * the five reasons as columns on black; how to start as a progress track
  * with the first step circled; the questions practices ask.
  *
@@ -46,6 +47,7 @@ export default function V5Practices() {
         id="pr-title"
         title={heading}
         ital="Every action visible."
+        keep="followed up."
         seed={31}
         actions={
           <Link href={v5(start.action.href)} className="btn">
@@ -60,7 +62,26 @@ export default function V5Practices() {
                 <span className="fig fig-lg">{rule[2].split(" ")[0]}</span>
                 <span className="aged__unit">{rule[2].split(" ")[1]}</span>
               </p>
-              <PanelList items={[rule[4], rule[5], rule[6]]} />
+              {/* A claim ages along the track until it crosses the line, then
+                  is worked: the three steps tick off in turn. Decorative; the
+                  sentence under it says the same in words. */}
+              <div className="aged__track" aria-hidden="true">
+                <span className="aged__line" />
+                <span className="aged__fill" />
+                <span className="aged__mark" />
+                <span className="aged__claim" />
+              </div>
+              <ol className="aged__steps">
+                {[rule[4], rule[5], rule[6]].map((t, i) => (
+                  <li key={t} className="aged__step" style={{ ["--i" as string]: i }}>
+                    <svg viewBox="0 0 24 24" className="aged__check" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10.5" className="aged__ring" />
+                      <path d="M7.5 12.4l3 3 6-6.6" pathLength={1} className="aged__tick" />
+                    </svg>
+                    <span className="aged__t">{t}</span>
+                  </li>
+                ))}
+              </ol>
               <p className="panel__cap">{aged.body}</p>
             </Panel>
           ) : undefined

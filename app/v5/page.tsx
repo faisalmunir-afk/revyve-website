@@ -18,8 +18,9 @@ import { v5, v5Links } from "./components/links";
 
 /* ---- Facet compositions: one per dark section, never the same twice. ---- */
 
-/** The hero's spill (§7.2), shared with the inner pages; this is its seed. */
-const SPILL = heroSpills(8);
+/** The hero's spill (§7.2), shared with the inner pages; this is its seed. The
+ * hero fits the first screen, so it takes the shorter, inner-page field. */
+const SPILL = heroSpills(8, true);
 
 /**
  * The figures band: a check rising behind the glass panel, from its bottom
@@ -238,7 +239,7 @@ export default function V5Home() {
           </div>
         </section>
 
-        {/* ---- 05 The founders, on white -------------------------------------- */}
+        {/* ---- 05 The team, on white ----------------------------------------- */}
         <section className="section team" aria-labelledby="team-title">
           <div className="wrap">
             <div className="split split--75">

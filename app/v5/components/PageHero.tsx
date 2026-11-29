@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import Facets from "./Facets";
 import { heroSpills } from "./facetArt";
-import { Ital } from "./Type";
+import { Headline } from "./Type";
 
 /**
  * The opening of every inner page, in the home hero's manner: a Newsreader
@@ -17,6 +17,7 @@ export default function PageHero({
   id,
   title,
   ital,
+  keep,
   back,
   children,
   actions,
@@ -26,6 +27,8 @@ export default function PageHero({
   id: string;
   title: string;
   ital?: string;
+  /** A phrase of the title kept on one line. */
+  keep?: string;
   back?: { href: string; label: string; sub?: ReactNode };
   children?: ReactNode;
   actions?: ReactNode;
@@ -49,7 +52,7 @@ export default function PageHero({
             </p>
           )}
           <h1 className="h-page hero__title" id={id}>
-            {ital ? <Ital text={title} from={ital} /> : title}
+            <Headline text={title} ital={ital} keep={keep} />
           </h1>
           <hr className="rule" />
           {children}

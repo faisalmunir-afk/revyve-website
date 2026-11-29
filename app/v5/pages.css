@@ -6,16 +6,23 @@
 --------------------------------------------------------------------------- */
 
 /* ---- Page hero ------------------------------------------------------------- */
+/* Scales with the screen's height as well as its width, so the headline
+   leaves room for the lede and the picture in the first screen. */
 .v5 .h-page {
-  font: 400 clamp(44px, 5.6vw, 92px) / 1.02 var(--serif);
+  font: 400 clamp(40px, min(5vw, 8svh), 84px) / 1.02 var(--serif);
   letter-spacing: -0.026em;
   text-wrap: balance;
 }
 .v5 .h-page em {
   font-style: italic;
 }
+/* The headline takes the whole text column, so short phrases stay whole
+   ("followed up." on one line) and it runs to fewer lines. */
 .v5 .hero--page .hero__title {
-  max-width: 15ch;
+  max-width: none;
+}
+.v5 .nobr {
+  white-space: nowrap;
 }
 .v5 .hero--plain .hero__title {
   max-width: 18ch;
@@ -153,6 +160,268 @@
 }
 .v5 .aged__unit {
   font: 600 clamp(22px, 2vw, 30px) / 1 var(--sans);
+}
+
+/*
+ * The rule, played out on a 9s loop: a claim ages along the track (white),
+ * crosses the 120-day line and turns lilac; then the three steps are
+ * worked in turn, each row lighting as its check draws. The base styles are
+ * the finished state, so with reduced motion the card simply shows the
+ * claim past the line and all three steps done.
+ */
+.v5 .aged {
+  --at: 74%; /* where the line sits on the track */
+  --loop: 9s;
+  --ease: cubic-bezier(0.45, 0, 0.2, 1);
+}
+.v5 .aged__track {
+  position: relative;
+  height: 18px;
+  margin-top: 4px;
+}
+.v5 .aged__line,
+.v5 .aged__fill {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  height: 2px;
+  border-radius: 2px;
+}
+.v5 .aged__line {
+  right: 0;
+  background: rgba(255, 255, 255, 0.18);
+}
+.v5 .aged__fill {
+  width: var(--at);
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.7) 85%, var(--lilac));
+}
+.v5 .aged__mark {
+  position: absolute;
+  left: var(--at);
+  top: 0;
+  width: 2px;
+  height: 18px;
+  translate: -1px 0;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.9);
+}
+.v5 .aged__claim {
+  position: absolute;
+  top: 3px;
+  left: var(--at);
+  width: 12px;
+  height: 12px;
+  translate: -6px 0;
+  border-radius: 50%;
+  background: var(--lilac);
+  box-shadow: 0 0 0 5px rgba(182, 137, 248, 0.22);
+}
+.v5 .aged__steps {
+  display: grid;
+  gap: 2px;
+}
+.v5 .aged__step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  margin-inline: -12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.v5 .aged__check {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  overflow: visible;
+}
+.v5 .aged__ring {
+  fill: var(--lilac);
+  stroke: var(--lilac);
+  stroke-width: 1.5;
+}
+.v5 .aged__tick {
+  fill: none;
+  stroke: var(--black);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.v5 .aged__t {
+  font: 600 17px / 1.35 var(--sans);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v5 .aged__claim {
+    animation: aged-claim var(--loop) var(--ease) infinite;
+  }
+  .v5 .aged__fill {
+    animation: aged-fill var(--loop) var(--ease) infinite;
+  }
+  .v5 .aged__mark {
+    animation: aged-mark var(--loop) ease-out infinite;
+  }
+  .v5 .aged__step,
+  .v5 .aged__ring,
+  .v5 .aged__tick,
+  .v5 .aged__t {
+    animation-duration: var(--loop);
+    animation-timing-function: var(--ease);
+    animation-iteration-count: infinite;
+    animation-fill-mode: backwards;
+    /* Each step starts a tenth of the loop after the one before. */
+    animation-delay: calc(var(--i, 0) * var(--loop) / 10);
+  }
+  .v5 .aged__step {
+    animation-name: aged-row;
+  }
+  .v5 .aged__ring {
+    animation-name: aged-ring;
+  }
+  .v5 .aged__tick {
+    animation-name: aged-tick;
+  }
+  .v5 .aged__t {
+    animation-name: aged-text;
+  }
+}
+
+/* The claim enters, ages to the line, turns lilac as it crosses, waits while
+   it is worked, then fades for the next one. */
+@keyframes aged-claim {
+  0% {
+    left: 0;
+    opacity: 0;
+    background: #fff;
+    box-shadow: 0 0 0 0 rgba(182, 137, 248, 0);
+  }
+  5% {
+    left: 2%;
+    opacity: 1;
+  }
+  34% {
+    left: var(--at);
+    background: #fff;
+    box-shadow: 0 0 0 0 rgba(182, 137, 248, 0);
+  }
+  40% {
+    left: var(--at);
+    background: var(--lilac);
+    box-shadow: 0 0 0 9px rgba(182, 137, 248, 0.25);
+  }
+  48%,
+  86% {
+    left: var(--at);
+    opacity: 1;
+    background: var(--lilac);
+    box-shadow: 0 0 0 5px rgba(182, 137, 248, 0.22);
+  }
+  94%,
+  100% {
+    left: var(--at);
+    opacity: 0;
+    background: var(--lilac);
+  }
+}
+@keyframes aged-fill {
+  0%,
+  3% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  34%,
+  86% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  94%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+/* The line answers as the claim crosses it. */
+@keyframes aged-mark {
+  0%,
+  33% {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 0 rgba(182, 137, 248, 0);
+  }
+  38% {
+    background: var(--lilac);
+    box-shadow: 0 0 0 4px rgba(182, 137, 248, 0.35);
+  }
+  50%,
+  100% {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 0 rgba(182, 137, 248, 0);
+  }
+}
+/* A step: off until its turn, on until the loop ends. */
+@keyframes aged-row {
+  0%,
+  44% {
+    background: rgba(255, 255, 255, 0);
+  }
+  48% {
+    background: rgba(255, 255, 255, 0.16);
+  }
+  56%,
+  84% {
+    background: rgba(255, 255, 255, 0.07);
+  }
+  90%,
+  100% {
+    background: rgba(255, 255, 255, 0);
+  }
+}
+@keyframes aged-ring {
+  0%,
+  44% {
+    fill: rgba(182, 137, 248, 0);
+    stroke: rgba(255, 255, 255, 0.4);
+  }
+  49%,
+  84% {
+    fill: var(--lilac);
+    stroke: var(--lilac);
+  }
+  90%,
+  100% {
+    fill: rgba(182, 137, 248, 0);
+    stroke: rgba(255, 255, 255, 0.4);
+  }
+}
+@keyframes aged-tick {
+  0%,
+  46% {
+    stroke-dashoffset: 1;
+  }
+  52%,
+  84% {
+    stroke-dashoffset: 0;
+  }
+  90%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes aged-text {
+  0%,
+  44% {
+    opacity: 0.55;
+  }
+  48%,
+  84% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0.55;
+  }
 }
 
 /* Comparison bars (§6.7): before in white 45%, after in lilac, on glass. */
