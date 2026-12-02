@@ -10,7 +10,7 @@ import PageHero from "../components/PageHero";
 import { Panel } from "../components/Glass";
 import { FacetMark } from "../components/Facets";
 import { PenUnderline } from "../components/Pen";
-import { Ital } from "../components/Type";
+import { Ital, cap } from "../components/Type";
 import { v5, v5Links } from "../components/links";
 
 export const metadata: Metadata = {
@@ -78,7 +78,7 @@ export default function V5Practices() {
                       <circle cx="12" cy="12" r="10.5" className="aged__ring" />
                       <path d="M7.5 12.4l3 3 6-6.6" pathLength={1} className="aged__tick" />
                     </svg>
-                    <span className="aged__t">{t}</span>
+                    <span className="aged__t">{cap(t)}</span>
                   </li>
                 ))}
               </ol>
@@ -122,7 +122,7 @@ export default function V5Practices() {
                 <li key={s} className={i === 0 ? "track__step is-current" : "track__step"}>
                   <span className="track__dot" aria-hidden="true" />
                   <span className="track__n">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="track__t">{i === 0 ? <Mark text={s} phrase="free assessment" /> : s}</span>
+                  <span className="track__t">{i === 0 ? <Mark text={cap(s)} phrase="free assessment" /> : cap(s)}</span>
                 </li>
               ))}
             </ol>

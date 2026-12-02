@@ -7,8 +7,8 @@ import { Panel } from "../../components/Glass";
 import Facets from "../../components/Facets";
 import ReadNext from "../../components/ReadNext";
 import { facetCheck } from "../../components/facetArt";
-import { PenLoop } from "../../components/Pen";
 import { v5 } from "../../components/links";
+import { cap } from "../../components/Type";
 
 export const metadata: Metadata = {
   title: META["/revyve-ai/first-deployment/"].title,
@@ -112,14 +112,8 @@ export default function V5FirstDeployment() {
                   <dt className="stat__term">{m.term}</dt>
                   {big && (
                     <dd className="stat__fig" aria-hidden="true">
-                      {pre && <span className="stat__pre">{pre}</span>}
-                      {i === 2 ? (
-                        <PenLoop>
-                          <span className="fig">{big}</span>
-                        </PenLoop>
-                      ) : (
-                        <span className="fig">{big}</span>
-                      )}
+                      {pre && <span className="stat__pre">{cap(pre)}</span>}
+                      <span className="fig">{big}</span>
                     </dd>
                   )}
                   {i === 2 && audit && <DotGrid hit={Number(audit[1])} of={Number(audit[2])} />}

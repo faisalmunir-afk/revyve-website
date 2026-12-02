@@ -90,12 +90,12 @@ export const META: Record<string, { title: string; description: string }> = {
       "We are building the vertical AI platform that will revive the healthcare services industry. We acquire billing services and build it inside real operations.",
   },
   "/insights/why-we-buy-businesses/": {
-    title: "Why We Buy Businesses | Revyve",
+    title: "Why we buy businesses | Revyve",
     description:
       "Intelligence is getting cheap fast. Every few months the frontier models get better and cheaper at the same time, and I don’t see a reason for that to stop.",
   },
   "/insights/our-thesis/": {
-    title: "Our Thesis | Revyve",
+    title: "Our thesis | Revyve",
     description:
       "Most of the value AI creates in healthcare will not go to the companies that make the models. It will go to whoever changes how the work actually gets done.",
   },

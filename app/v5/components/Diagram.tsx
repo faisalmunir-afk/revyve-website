@@ -1,6 +1,7 @@
 import type { FacetArt } from "./facetArt";
 import Facets from "./Facets";
 import Icon, { type IconName } from "./Icons";
+import { cap } from "./Type";
 
 type Node = { label: string; icon: IconName };
 
@@ -43,7 +44,7 @@ export default function Diagram({
           <ul className="core__parts">
             {parts.map((p, i) => (
               <li key={p} className="core__chip" style={{ ["--i" as string]: i }}>
-                {p}
+                {cap(p)}
               </li>
             ))}
           </ul>

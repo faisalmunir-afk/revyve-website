@@ -11,7 +11,7 @@ import Facets from "../components/Facets";
 import ReadNext from "../components/ReadNext";
 import Icon, { type IconName } from "../components/Icons";
 import { facetCheck } from "../components/facetArt";
-import { Ital } from "../components/Type";
+import { Ital, cap } from "../components/Type";
 import { v5 } from "../components/links";
 
 export const metadata: Metadata = {
@@ -171,7 +171,7 @@ export default function V5RevyveAI() {
                 {gates.map((g, i) => (
                   <li key={g} className="track__step" style={{ ["--i" as string]: i }}>
                     <span className="track__dot" aria-hidden="true" />
-                    <span className="track__t">{g}</span>
+                    <span className="track__t">{cap(g)}</span>
                   </li>
                 ))}
               </ol>

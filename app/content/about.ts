@@ -97,9 +97,9 @@ export const ABOUT = {
           text: "We acquire for two things: the data to train the agents, and the distribution to put them to work. The businesses we own provide customers, distribution, workflow context and measured outcomes. The platform turns that learning into reusable technology. Offering it to healthcare businesses beyond those we own is a planned expansion, subject to demonstrated performance.",
         },
         {
-          text: "Read the essays: Why We Buy Businesses and Our strategy.",
+          text: "Read the essays: Why we buy businesses and Our strategy.",
           links: [
-            { phrase: "Why We Buy Businesses", href: "/insights/why-we-buy-businesses/" },
+            { phrase: "Why we buy businesses", href: "/insights/why-we-buy-businesses/" },
             { phrase: "Our strategy", href: "/insights/our-strategy/" },
           ],
         },

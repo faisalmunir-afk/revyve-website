@@ -39,14 +39,14 @@ export const INSIGHTS = {
       excerpt: "Why we buy billing services first, rebuild from inside, and only then sell the platform.",
     },
     {
-      title: "Why We Buy Businesses",
+      title: "Why we buy businesses",
       href: "/insights/why-we-buy-businesses/",
       date: "October 2026",
       dateTime: "2026-10",
       excerpt: "Intelligence is getting cheap fast.",
     },
     {
-      title: "Our Thesis",
+      title: "Our thesis",
       href: "/insights/our-thesis/",
       date: "October 2026",
       dateTime: "2026-10",
@@ -103,8 +103,8 @@ export const STRATEGY: Article = {
   ],
   readNext: {
     lead: "Read next: ",
-    text: "Why We Buy Businesses; About.",
-    links: [{ phrase: "Why We Buy Businesses", href: "/insights/why-we-buy-businesses/" }, { phrase: "About", href: "/about/" }],
+    text: "Why we buy businesses; About.",
+    links: [{ phrase: "Why we buy businesses", href: "/insights/why-we-buy-businesses/" }, { phrase: "About", href: "/about/" }],
   },
 };
 
@@ -114,7 +114,7 @@ export const ESSAY: Article = {
   section: "Insights",
   date: "October 2026",
   dateTime: "2026-10",
-  heading: "Why We Buy Businesses",
+  heading: "Why we buy businesses",
   dek: "Deploying AI into the real world of healthcare",
   notes: ["Updated November 3, 2026", "Editor's note, November 2026: a few sentences describing the company were updated to match how Revyve describes itself today. The argument is as originally written."],
   blocks: [

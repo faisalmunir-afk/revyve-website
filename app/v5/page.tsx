@@ -12,7 +12,7 @@ import { type IconName } from "./components/Icons";
 import { Tiles } from "./components/Glass";
 import Diagram from "./components/Diagram";
 import Founders from "./components/Founders";
-import { PenLoop, PenUnderline } from "./components/Pen";
+import { PenUnderline } from "./components/Pen";
 import { Ital } from "./components/Type";
 import { v5, v5Links } from "./components/links";
 
@@ -155,9 +155,7 @@ export default function V5Home() {
               <div className="glass figs__panel rv">
                 <p className="figs__stat">
                   <span className="figs__pre">{cost40.figure.split(" ")[0]} </span>
-                  <PenLoop>
-                    <span className="fig fig-lg">{cost40.figure.split(" ")[1]}</span>
-                  </PenLoop>
+                  <span className="fig fig-lg">{cost40.figure.split(" ")[1]}</span>
                   <span className="figs__post">{" " + cost40.figure.split(" ").slice(2).join(" ")}</span>
                 </p>
                 <p className="figs__panelCap">{cost40.caption}</p>

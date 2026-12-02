@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Arrow from "../../v4/components/Arrow";
 import { v5 } from "./links";
+import { cap } from "./Type";
 
 /**
  * "Read next" as a ruled list: each row is the exact phrase the copy's
@@ -19,7 +20,7 @@ export default function ReadNext({ lead, links }: { lead: string; links: readonl
           {links.map((l, i) => (
             <li key={l.href} className="rv" style={{ ["--i" as string]: i }}>
               <Link href={v5(l.href)} className="next__row">
-                <span className="next__t">{l.phrase}</span>
+                <span className="next__t">{cap(l.phrase)}</span>
                 <span className="next__go" aria-hidden="true">
                   <Arrow />
                 </span>

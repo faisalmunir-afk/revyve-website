@@ -1667,13 +1667,6 @@
 .v5 .dark .pen__svg path {
   stroke: var(--lilac);
 }
-.v5 .pen--loop .pen__svg {
-  left: -10%;
-  top: -12%;
-  width: 120%;
-  height: 124%;
-  rotate: -2deg;
-}
 .v5 .pen--under .pen__svg {
   left: -2%;
   bottom: -0.16em;

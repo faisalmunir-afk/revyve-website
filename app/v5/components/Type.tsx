@@ -34,3 +34,10 @@ export function Headline({ text, ital, keep }: { text: string; ital?: string; ke
     </>
   );
 }
+
+/**
+ * A phrase lifted from inside a sentence ("the first deployment results"),
+ * shown on its own as a label: its first letter capitalised, so every label
+ * on the site starts the same way. The copy itself is unchanged.
+ */
+export const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
